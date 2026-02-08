@@ -1,0 +1,101 @@
+body,
+html {
+  width: 100%;
+  height: 100%;
+  background: #111;
+}
+
+/* desktop wrapper */
+.desktop {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* layar hape */
+.phone {
+  width: 390px; /* ukuran HP realistis */
+  height: 100vh;
+  max-height: 844px;
+  background: url("bg.png") center / cover no-repeat;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* card */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2; /* PENTING */
+
+  width: 85%;
+  max-width: 320px;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(2px);
+  padding: 24px 20px;
+  border-radius: 24px;
+  text-align: center;
+  color: white;
+
+  animation: fadeUp 4s ease;
+}
+
+/* mobile real */
+@media (max-width: 480px) {
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+button {
+  margin-top: 16px;
+  padding: 12px 28px;
+
+  border-radius: 999px;
+  border: none;
+
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+  color: #5a2a3a;
+
+  box-shadow: 0 8px 20px rgba(255, 182, 193, 0.45);
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.card p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
